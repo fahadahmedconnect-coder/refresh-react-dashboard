@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <title>Dashboard</title>
+
+    <!-- Splash Screen Styles - Minimal White -->
+    <style>
+      #splash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fafafa;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.4s ease-out, visibility 0.4s ease-out;
+      }
+
+      #splash-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      #splash-logo {
+        width: 120px;
+        height: 120px;
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      #splash-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      #splash-title {
+        margin-top: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        color: #1a1a1a;
+        letter-spacing: -0.3px;
+        animation: fadeIn 0.6s ease-out 0.1s both;
+      }
+
+      #splash-subtitle {
+        margin-top: 8px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        font-weight: 400;
+        color: #888;
+        animation: fadeIn 0.6s ease-out 0.2s both;
+      }
+
+      #splash-spinner {
+        margin-top: 40px;
+        width: 32px;
+        height: 32px;
+        border: 3px solid #e5e5e5;
+        border-top-color: #1a1a1a;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite, fadeIn 0.6s ease-out 0.3s both;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+      <div id="splash-logo">
+        <img src="/src/assets/images/logo.png" alt="Logo" />
+      </div>
+      <div id="splash-title">Refresh Dashboard</div>
+      <div id="splash-subtitle">Loading your workspace...</div>
+      <div id="splash-spinner"></div>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Hide splash screen when app loads -->
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const splash = document.getElementById('splash-screen');
+          if (splash) {
+            splash.classList.add('hidden');
+            setTimeout(function() {
+              splash.remove();
+            }, 500);
+          }
+        }, 800);
+      });
+    </script>
+  </body>
+</html>

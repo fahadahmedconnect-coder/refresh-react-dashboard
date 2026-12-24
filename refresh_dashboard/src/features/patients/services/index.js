@@ -1,0 +1,1 @@
+export { patientsApi } from './patientsApi';

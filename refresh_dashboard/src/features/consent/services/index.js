@@ -1,0 +1,1 @@
+export { consentApi } from './consentApi';

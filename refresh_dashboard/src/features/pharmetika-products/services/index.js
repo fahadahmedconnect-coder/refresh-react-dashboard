@@ -1,0 +1,1 @@
+export { pharmetikaProductApi } from './pharmetikaProductApi';
